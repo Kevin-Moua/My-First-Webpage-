@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your personal Comic-Con session schedule.">
+    <title>Comic-Con Event Builder | My Schedule</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-burst" aria-hidden="true">POW!</span>
+                <span class="logo-text">Comic-Con Event Builder</span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Register</a></li>
+                    <li><a href="schedule.html" class="active" aria-current="page">My Schedule</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero hero-small" aria-labelledby="schedule-title">
+            <h1 id="schedule-title">Your Personal Schedule</h1>
+            <p id="scheduleGreeting">Here are the sessions you've signed up for.</p>
+        </section>
+        <p id="successMessage" class="success-message" role="status" hidden></p>
+
+        <section class="panel table-panel" aria-label="Schedule table and controls">
+            <div class="table-controls">
+                <div class="control-group">
+                    <label for="filterFandom">Filter by fandom</label>
+                    <select id="filterFandom">
+                        <option value="All">All fandoms</option>
+                        <option value="Anime">Anime</option>
+                        <option value="Superheroes">Superheroes</option>
+                        <option value="Gaming">Gaming</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Fantasy">Fantasy</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="sortBy">Sort by</label>
+                    <select id="sortBy">
+                        <option value="time">Day time</option>
+                        <option value="title">Session title (A-Z)</option>
+                        <option value="fandom">Fandom (A-Z)</option>
+                    </select>
+                </div>
+
+                <div class="control-buttons">
+                    <a href="index.html" class="btn btn-secondary">+ Add Session</a>
+                    <button type="button" id="clearDataButton" class="btn btn-danger">Clear Data</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="scheduleTable" class="schedule-table">
+                    <caption>My Comic-Con Sessions</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Day</th>
+                            <th scope="col">Time</th>
+                            <th scope="col">Session Title</th>
+                            <th scope="col">Fandom</th>
+                            <th scope="col">Room</th>
+                            <th scope="col">Notes</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTableBody">
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="7" id="tableFooter">Total sessions: 0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div id="fandomStats" class="fandom-stats" aria-label="Sessions per fandom"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>2026 Comic-Con Event Builder Web Design 1 Project 3 Kevin Moua</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

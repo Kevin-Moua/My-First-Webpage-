@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register for Comic-Con sessions and build your personal schedule.">
+    <title>Comic-Con Event Builder | Session Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-burst" aria-hidden="true">POW!</span>
+                <span class="logo-text">World Wide Comic-Con Event</span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html" class="active" aria-current="page">Register</a></li>
+                    <li><a href="schedule.html">My Schedule</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <h1 id="hero-title">COME JOIN THE <span class="highlight-word">Epic</span> Comic-Con Weekend!</h1>
+            <p>Two days. Ten sessions. Anime, superheroes, gaming, sci-fi and fantasy. Pick the panels and
+               workshops you don't want to miss, and we'll add them to your personal schedule.</p>
+        </section>
+
+        <div class="page-layout">
+            <section class="panel form-panel" aria-labelledby="form-title">
+                <h2 id="form-title">Session Registration</h2>
+                <p class="form-note">Fields marked with <span class="required-star">*</span> are required.</p>
+
+                <form id="registrationForm" novalidate>
+                    <fieldset>
+                        <legend>About You</legend>
+
+                        <div class="form-group">
+                            <label for="attendeeName">Attendee Name <span class="required-star">*</span></label>
+                            <input type="text" id="attendeeName" name="attendeeName" placeholder="e.g. Peter Parker" autocomplete="name">
+                            <span class="error-message" id="attendeeName-error" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="attendeeEmail">Email <span class="required-star">*</span></label>
+                            <input type="email" id="attendeeEmail" name="attendeeEmail" placeholder="you@example.com" autocomplete="email">
+                            <span class="error-message" id="attendeeEmail-error" aria-live="polite"></span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Pick a Session</legend>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fandomCategory">Fandom Category <span class="required-star">*</span></label>
+                                <select id="fandomCategory" name="fandomCategory">
+                                    <option value="">-- Choose a fandom --</option>
+                                    <option value="Anime">Anime</option>
+                                    <option value="Superheroes">Superheroes</option>
+                                    <option value="Gaming">Gaming</option>
+                                    <option value="Sci-Fi">Sci-Fi</option>
+                                    <option value="Fantasy">Fantasy</option>
+                                </select>
+                                <span class="error-message" id="fandomCategory-error" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="timeSlot">Time Slot <span class="required-star">*</span></label>
+                                <select id="timeSlot" name="timeSlot">
+                                    <option value="">-- Choose a time --</option>
+                                    <option value="9 AM">9 AM</option>
+                                    <option value="11 AM">11 AM</option>
+                                    <option value="1 PM">1 PM</option>
+                                    <option value="3 PM">3 PM</option>
+                                    <option value="5 PM">5 PM</option>
+                                </select>
+                                <span class="error-message" id="timeSlot-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sessionTitle">Session Title <span class="required-star">*</span></label>
+                            <select id="sessionTitle" name="sessionTitle">
+                                <option value="">-- Choose a session --</option>
+                            </select>
+                            <span class="hint">Tip: pick a fandom or time first to narrow the list.</span>
+                            <span class="error-message" id="sessionTitle-error" aria-live="polite"></span>
+                        </div>
+                        <div id="sessionPreview" class="session-preview" hidden></div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Extras</legend>
+                        <div class="form-group">
+                            <label for="cosplayNotes">Cosplay Notes <span class="optional">(optional)</span></label>
+                            <textarea id="cosplayNotes" name="cosplayNotes" rows="3" maxlength="200"
+                                      placeholder="Who are you dressing up as?"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary">Add to My Schedule!</button>
+                        <button type="reset" class="btn btn-secondary" id="resetButton">Reset Form</button>
+                    </div>
+                </form>
+            </section>
+            <aside class="panel lineup-panel" aria-labelledby="lineup-title">
+                <h2 id="lineup-title">Weekend Lineup</h2>
+                <p class="lineup-intro">Click any session to select it in the form.</p>
+                <div id="lineupList" class="lineup-list">
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>2026 Comic-Con Event Builder Web Design 1 Project 3 Kevin Moua</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
